@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dolphin-boiler-api"
+version = "0.1.0"
+description = "Async client for the Dolphin smart water heater API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alon" }]
+requires-python = ">=3.13"
+keywords = ["dolphin", "boiler", "water heater", "home assistant", "asyncio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Home Automation",
+    "Typing :: Typed",
+]
+dependencies = ["aiohttp>=3.11", "yarl>=1.18"]
+
+[project.urls]
+Repository = "https://github.com/0xAlon/dolphin-boiler-api"
+Issues = "https://github.com/0xAlon/dolphin-boiler-api/issues"
+Changelog = "https://github.com/0xAlon/dolphin-boiler-api/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.0.3", "pytest-aiohttp==1.1.1", "pytest-cov==7.1.0", "ruff==0.17.8"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.mypy]
+strict = true
+packages = ["dolphin_boiler_api"]
+mypy_path = "src"
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["ANN", "ASYNC", "B", "D", "E", "F", "I", "PT", "RUF", "SIM", "UP", "W"]
+ignore = ["ANN401", "D203", "D213"]
